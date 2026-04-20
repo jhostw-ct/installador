@@ -47,10 +47,10 @@ BASE_PACKAGES=(
     wget
     zip
     unzip
+    zsh
 
     # Red
     networkmanager
-    network-manager-applet
 
     # Audio (pipewire)
     pipewire
@@ -59,20 +59,14 @@ BASE_PACKAGES=(
     pipewire-jack
     wireplumber
 
-    # Bluetooth
-    bluez
-    bluez-utils
-
     # Fuentes
     ttf-jetbrains-mono-nerd
     noto-fonts
     noto-fonts-emoji
 
     # Utils del sistema
-    htop
-    neofetch
-    man-db
-    bash-completion
+    btop
+    fastfetch
 )
 
 # Paquetes adicionales opcionales — descomenta los que quieras
@@ -253,7 +247,7 @@ sed -i 's/^# %wheel ALL=(ALL:ALL) ALL/%wheel ALL=(ALL:ALL) ALL/' /etc/sudoers
 
 # GRUB
 pacman -S --noconfirm grub efibootmgr
-grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=ARCH
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=WCTMi
 grub-mkconfig -o /boot/grub/grub.cfg
 
 echo "Chroot completado."
